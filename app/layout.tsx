@@ -7,6 +7,7 @@ import {
 } from "next/font/google";
 import { cookies } from "next/headers";
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const robotoSerif = Roboto_Serif({
@@ -80,6 +81,7 @@ export default async function RootLayout({ children }: Props) {
       </head>
       <body className="bg-background text-foreground antialiased" style={{ backgroundColor: "#0C1820" }}>
         {children}
+        <Analytics />
       </body>
     </html>
   );
